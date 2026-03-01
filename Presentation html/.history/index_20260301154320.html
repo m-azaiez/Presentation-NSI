@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub - Terminale NSI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="deck-topbar">
+        <div class="deck-title">Diaporama - GitHub pour Terminale NSI</div>
+        <div class="deck-controls">
+          <button id="prevBtn" type="button" aria-label="Slide précédente">Précédent</button>
+          <button id="nextBtn" type="button" aria-label="Slide suivante">Suivant</button>
+        </div>
+      </header>
+
+      <main class="deck" id="deck">
+        <section class="slide layout-single active" data-notes="Présentation rapide : ancien élève de Terminale NSI, aujourd’hui en génie informatique. L’objectif est simple : vous montrer GitHub comme outil concret de travail. On va voir l’usage réel, puis une démo en direct.">
+          <div class="slide-content">
+            <h1>
+              <span class="title-with-logo">
+                GitHub
+                <svg class="github-logo" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.1 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.77c.68 0 1.37.09 2.02.27 1.53-1.04 2.2-.82 2.2-.82.44 1.09.16 1.9.08 2.1.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                  />
+                </svg>
+              </span>
+              : l’outil que vous utiliserez vraiment après le lycée
+            </h1>
+            <p class="subtitle">Mehdi Azaiez — Génie informatique — Polytechnique Montréal</p>
+          </div>
+        </section>
+
+        <section class="slide layout-single" data-notes="Je suis passé par les mêmes étapes que vous. Le gros changement n’est pas la difficulté pure, c’est la manière de travailler. GitHub devient rapidement indispensable pour suivre et prouver le travail.">
+          <div class="slide-content">
+            
+            <h2>Pourquoi je suis là</h2>
+            <ul>
+              <li>Ancien élève de Terminale NSI, mêmes bases que vous</li>
+              <li>Au supérieur, les projets deviennent continus et collectifs</li>
+              <li>Les attentes montent: rigueur, suivi, organisation</li>
+              <li>GitHub est devenu central dans mon quotidien</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">Photo campus ou portrait sobre (optionnel)</div>
+          </aside>
+        </section>
+
+        <section class="slide layout-single" data-notes="Ce sont des problèmes très classiques, pas des erreurs de débutant. Le vrai souci, c’est l’absence de méthode commune. GitHub corrige exactement ça.">
+          <div class="slide-content">
+            <h2>Le problème au lycée (accroche)</h2>
+            <ul>
+              <li>Envoi de ZIP par mail/Drive/Discord</li>
+              <li>Fichiers “version_finale_v3_def.py” introuvables</li>
+              <li>Clé USB oubliée = travail bloqué</li>
+              <li>En groupe, on écrase le code sans le vouloir</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">Montage noms de fichiers + icônes ZIP/USB</div>
+          </aside>
+        </section>
+
+        <section class="slide layout-split" data-notes="Il faut retenir la séparation Git/GitHub. Git enregistre les versions ; GitHub facilite le travail d’équipe et la visibilité. C’est un outil de production, pas de théorie.">
+          <div class="slide-content">
+            <h2>GitHub, concrètement (sans blabla)</h2>
+            <ul>
+              <li>Git = moteur de version local</li>
+              <li>GitHub = plateforme web autour de Git</li>
+              <li>Historique précis de chaque modification</li>
+              <li>Collaboration sans se marcher dessus</li>
+              <li>Hébergement et partage du code</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">Ton ordi (Git) ↔ GitHub (web)</div>
+            <p class="visual-caption">Ajouter des flèches Push / Pull</p>
+          </aside>
+        </section>
+
+        <section class="slide layout-split" data-notes="Le gain principal : moins de stress, plus de contrôle. Même en solo, l’historique sert énormément. En équipe, ça évite les conflits de versions.">
+          <div class="slide-content">
+            <h2>Ce que ça change (bénéfices)</h2>
+            <ul>
+              <li>Revenir en arrière en quelques secondes</li>
+              <li>Comprendre l’évolution du code</li>
+              <li>Travailler à plusieurs proprement</li>
+              <li>Remettre des TP via un lien propre</li>
+              <li>Construire un portfolio pour la suite</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">[CAPTURE_COMMITS]</div>
+            <p class="visual-caption">Historique avec 2–3 commits bien nommés</p>
+          </aside>
+        </section>
+
+        <section class="slide layout-split" data-notes="Au supérieur, on n’attend pas juste un résultat final. On regarde aussi la méthode, la progression, la clarté du repo. GitHub devient un standard d’organisation.">
+          <div class="slide-content">
+            <h2>Comment on l’utilise à Polytechnique</h2>
+            <ul>
+              <li>Dépôts GitHub demandés dans plusieurs cours</li>
+              <li>Travail d’équipe suivi par commits réguliers</li>
+              <li>Repo structuré attendu (README, dossiers, consignes)</li>
+              <li>Revue de code selon les projets</li>
+              <li>Suivi d’avancement plus clair pour tout le monde</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">Capture d’un repo de cours (anonymisé)</div>
+          </aside>
+        </section>
+
+        <section class="slide layout-split" data-notes="Ces cinq notions suffisent pour démarrer correctement. Pas besoin d’aller plus loin au début. Avec ça, vous pouvez déjà faire un vrai projet propre.">
+          <div class="slide-content">
+            <h2>Les 5 notions à connaître (niveau débutant)</h2>
+            <ul>
+              <li>Repo: dossier du projet en ligne</li>
+              <li>Commit: sauvegarde nommée de ton avancée</li>
+              <li>Push/Pull: envoyer/récupérer les changements</li>
+              <li>Branch: voie parallèle sans casser le projet</li>
+              <li>Pull Request: proposer des changements à valider</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder-group">
+              <div class="placeholder small">[CAPTURE_BRANCHES]</div>
+              <div class="placeholder small">[CAPTURE_PR]</div>
+            </div>
+            <p class="visual-caption">Infographie horizontale en 5 blocs</p>
+          </aside>
+        </section>
+
+        <section class="slide layout-split" data-notes="L’idée n’est pas d’avoir un gros projet, mais un projet lisible. Un bon README et des commits propres font déjà la différence. C’est exactement ce qui est regardé en pratique.">
+          <div class="slide-content">
+            <h2>Exemple réel (projet perso)</h2>
+            <ul>
+              <li>Exemple réel: un projet perso de Mehdi</li>
+              <li>README clair: but, installation, usage</li>
+              <li>Arborescence propre: src/, docs/, tests/</li>
+              <li>Commits progressifs: petites étapes lisibles</li>
+              <li>Suffisant pour paraître sérieux immédiatement</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">[CAPTURE_REPO]</div>
+            <p class="visual-caption">Page repo + arbre fichiers (zone droite, 60%)</p>
+          </aside>
+        </section>
+
+        <section class="slide layout-single" data-notes="Plan démo en 6 étapes: 1) créer un repo, 2) l’ouvrir dans VS Code, 3) modifier un fichier simple, 4) commit + push, 5) créer une branche et pousser, 6) ouvrir une Pull Request sur GitHub. Je commente chaque étape en mode “débutant”. Objectif: que vous puissiez refaire exactement la même séquence ce soir.">
+          <div class="slide-content centered">
+            <h2 class="single-line">Démonstration en direct</h2>
+          </div>
+        </section>
+
+        <section class="slide layout-single" data-notes="L’important est de commencer petit et immédiatement. Pas besoin d’un projet “incroyable”. La régularité des commits est plus formatrice que la taille du projet.">
+          <div class="slide-content">
+            <h2>Commencer dès maintenant (plan d’action)</h2>
+            <ul>
+              <li>Crée ton compte GitHub aujourd’hui</li>
+              <li>Lance 1 mini-projet NSI (même simple)</li>
+              <li>Ajoute un README de base</li>
+              <li>Fais 5 commits propres (1 idée = 1 commit)</li>
+              <li>Publie et partage le lien</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">Checklist minimaliste en 5 cases</div>
+          </aside>
+        </section>
+
+        <section class="slide layout-single" data-notes="Ces erreurs sont normales au début, mais faciles à corriger. Un bon message de commit et une petite discipline changent tout. L’objectif est la lisibilité pour vous et pour les autres.">
+          <div class="slide-content">
+            <h2>Erreurs classiques à éviter</h2>
+            <ul>
+              <li>Commit "update" (trop vague)</li>
+              <li>Tout mettre dans un seul commit final</li>
+              <li>Oublier le README</li>
+              <li>Uploader un ZIP au lieu d’un repo propre</li>
+              <li>Travailler directement sur main en équipe</li>
+            </ul>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">Tableau “À éviter / À faire”</div>
+          </aside>
+        </section>
+
+        <section class="slide layout-single" data-notes="J’ouvre les questions sur vos projets NSI concrets. Si vous retenez une chose: commencez aujourd’hui avec un mini repo propre. C’est un investissement qui paie tout de suite.">
+          <div class="slide-content centered">  
+            <h2>Questions ?</h2>
+            <p class="closing-line">GitHub n’est pas “en plus” : c’est votre standard de travail.</p>
+            <p class="closing-line">Commence petit, commit souvent, progresse vite.</p>
+          </div>
+          <aside class="visual-panel">
+            <p class="visual-label">Visuel recommandé</p>
+            <div class="placeholder">QR code vers profil GitHub (optionnel)</div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="deck-footer">
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div id="slideCounter" class="slide-counter">1 / 12</div>
+      </footer>
+    </div>
+g
+    <script src="script.js"></script>
+  </body>
+</html>

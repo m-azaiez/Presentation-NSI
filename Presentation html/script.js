@@ -1,15 +1,10 @@
 const slides = Array.from(document.querySelectorAll(".slide"));
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
-const notesBtn = document.getElementById("notesBtn");
-const closeNotesBtn = document.getElementById("closeNotesBtn");
-const notesPanel = document.getElementById("notesPanel");
-const notesText = document.getElementById("notesText");
 const progressBar = document.getElementById("progressBar");
 const slideCounter = document.getElementById("slideCounter");
 
 let currentSlide = 0;
-let notesVisible = false;
 let touchStartX = 0;
 
 function clampIndex(index) {
@@ -27,9 +22,6 @@ function updateSlide(targetIndex) {
   slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
   const progress = ((currentSlide + 1) / slides.length) * 100;
   progressBar.style.width = `${progress}%`;
-
-  const activeNotes = slides[currentSlide].dataset.notes || "";
-  notesText.textContent = activeNotes;
 }
 
 function nextSlide() {
@@ -42,12 +34,6 @@ function prevSlide() {
   if (currentSlide > 0) {
     updateSlide(currentSlide - 1);
   }
-}
-
-function toggleNotes(forceOpen) {
-  notesVisible = typeof forceOpen === "boolean" ? forceOpen : !notesVisible;
-  notesPanel.classList.toggle("visible", notesVisible);
-  notesPanel.setAttribute("aria-hidden", String(!notesVisible));
 }
 
 document.addEventListener("keydown", (event) => {
@@ -74,17 +60,10 @@ document.addEventListener("keydown", (event) => {
     updateSlide(slides.length - 1);
     return;
   }
-
-  if (event.key.toLowerCase() === "n") {
-    event.preventDefault();
-    toggleNotes();
-  }
 });
 
 prevBtn.addEventListener("click", prevSlide);
 nextBtn.addEventListener("click", nextSlide);
-notesBtn.addEventListener("click", () => toggleNotes());
-closeNotesBtn.addEventListener("click", () => toggleNotes(false));
 
 document.addEventListener(
   "touchstart",

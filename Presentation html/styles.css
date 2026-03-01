@@ -292,56 +292,6 @@ li::before {
   font-size: 0.92rem;
 }
 
-.notes-panel {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  width: min(440px, calc(100vw - 40px));
-  padding: 16px;
-  border-radius: 14px;
-  background: #0f1216;
-  border: 1px solid #323a44;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-  color: var(--fg);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity 180ms ease, transform 180ms ease;
-  z-index: 30;
-}
-
-.notes-panel.visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.notes-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.notes-header h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-
-#notesText {
-  margin: 0;
-  color: var(--fg);
-  line-height: 1.45;
-  font-size: 0.95rem;
-}
-
-.notes-hint {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
 @media (max-width: 1080px) {
   .app {
     padding: 16px;
