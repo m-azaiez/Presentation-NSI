@@ -1,7 +1,6 @@
 const slides = Array.from(document.querySelectorAll(".slide"));
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
-const progressBar = document.getElementById("progressBar");
 const slideCounter = document.getElementById("slideCounter");
 
 let currentSlide = 0;
@@ -20,8 +19,6 @@ function updateSlide(targetIndex) {
   });
 
   slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
-  const progress = ((currentSlide + 1) / slides.length) * 100;
-  progressBar.style.width = `${progress}%`;
 }
 
 function nextSlide() {

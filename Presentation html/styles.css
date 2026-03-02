@@ -19,7 +19,8 @@ body {
 
 body {
   margin: 0;
-  font-family: "Manrope", "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
+  font-family:
+    "Manrope", "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
   color: var(--fg);
   background: radial-gradient(circle at 12% 12%, #1a1f25 0%, var(--bg) 45%);
   letter-spacing: 0.01em;
@@ -28,7 +29,7 @@ body {
 .app {
   min-height: 100%;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   padding: 24px 28px 20px;
   gap: 16px;
 }
@@ -48,6 +49,7 @@ body {
 
 .deck-controls {
   display: flex;
+  align-items: center;
   gap: 10px;
 }
 
@@ -72,8 +74,8 @@ button:hover {
 .deck {
   position: relative;
   margin: 0 auto;
-  width: min(1240px, 100%);
-  min-height: 72vh;
+  width: min(1360px, 100%);
+  min-height: 78vh;
   border: 1px solid var(--line);
   border-radius: 26px;
   background: linear-gradient(135deg, #14181d 0%, #101215 100%);
@@ -86,11 +88,14 @@ button:hover {
   inset: 0;
   padding: clamp(28px, 3.3vw, 54px);
   display: grid;
-  gap: 28px;
+  gap: 22px;
   opacity: 0;
   visibility: hidden;
   transform: translateX(18px);
-  transition: opacity 250ms ease, transform 250ms ease, visibility 250ms;
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease,
+    visibility 250ms;
 }
 
 .slide.active {
@@ -100,24 +105,25 @@ button:hover {
 }
 
 .slide.layout-single {
-  grid-template-columns: 1fr minmax(240px, 34%);
+  grid-template-columns: minmax(360px, 40%) minmax(420px, 60%);
 }
 
 .slide.layout-split {
-  grid-template-columns: minmax(400px, 1fr) minmax(280px, 40%);
+  grid-template-columns: minmax(360px, 40%) minmax(420px, 60%);
 }
 
 .slide-content {
-  max-width: 850px;
-  align-self: center;
+  max-width: 640px;
+  align-self: start;
+  justify-self: start;
 }
 
 .slide-content.centered {
   display: grid;
-  align-content: center;
+  align-content: start;
   justify-items: start;
   text-align: left;
-  min-height: 100%;
+  min-height: auto;
 }
 
 .slide-tag {
@@ -189,10 +195,11 @@ li::before {
 }
 
 .visual-panel {
-  align-self: center;
+  align-self: stretch;
   display: grid;
-  gap: 10px;
-  padding: 20px;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  padding: 22px;
   border-radius: 16px;
   border: 1px solid var(--line);
   background: linear-gradient(180deg, #171b21 0%, #13171b 100%);
@@ -220,17 +227,18 @@ li::before {
   font-weight: 650;
   font-size: 0.92rem;
   line-height: 1.32;
-  min-height: 148px;
+  min-height: clamp(320px, 50vh, 620px);
 }
 
 .placeholder.small {
-  min-height: 90px;
+  min-height: clamp(150px, 22vh, 240px);
 }
 
 .placeholder-group {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
+  height: clamp(320px, 50vh, 620px);
 }
 
 .visual-caption {
@@ -238,6 +246,16 @@ li::before {
   color: var(--muted);
   font-size: 0.84rem;
   line-height: 1.35;
+}
+
+.visual-image {
+  width: 100%;
+  height: clamp(320px, 50vh, 620px);
+  max-height: none;
+  border-radius: 12px;
+  display: block;
+  object-fit: contain;
+  background: var(--bg-soft);
 }
 
 .title-with-logo {
@@ -261,35 +279,16 @@ li::before {
   max-width: 850px;
 }
 
-.deck-footer {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.progress-track {
-  flex: 1;
-  height: 8px;
-  background: #1a1f25;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.progress-bar {
-  width: 8.333%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #f5f7fa, #c9d0d8);
-  transition: width 200ms ease;
-}
-
 .slide-counter {
   min-width: 72px;
-  text-align: right;
-  color: var(--muted);
+  text-align: center;
+  color: var(--fg);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: var(--bg-soft);
 }
 
 @media (max-width: 1080px) {
@@ -311,7 +310,15 @@ li::before {
   }
 
   .visual-panel {
-    align-self: start;
+    align-self: stretch;
+  }
+
+  .placeholder,
+  .placeholder.small,
+  .visual-image,
+  .placeholder-group {
+    height: auto;
+    min-height: clamp(220px, 36vh, 420px);
   }
 }
 
@@ -323,10 +330,16 @@ li::before {
 
   .deck-controls {
     width: 100%;
+    gap: 8px;
   }
 
   button {
     flex: 1;
+  }
+
+  .slide-counter {
+    min-width: 62px;
+    padding: 7px 10px;
   }
 
   .slide {
